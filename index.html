@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Quiz Games - تحميل اللعبة</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #fff;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 45px 35px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.8s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    background: linear-gradient(145deg, #00c853, #00796b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    box-shadow: 0 8px 25px rgba(0, 200, 83, 0.4);
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #00e676, #00b0ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+  }
+
+  .subtitle {
+    color: #b0bec5;
+    font-size: 14px;
+    margin-bottom: 35px;
+  }
+
+  .install-title {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #e0e0e0;
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+  }
+
+  .install-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #00e676, #00b0ff);
+    margin: 8px auto 0;
+    border-radius: 3px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 20px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    transition: left 0.4s ease;
+  }
+
+  .btn:hover::before {
+    left: 100%;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn-windows {
+    background: linear-gradient(135deg, #0078d4, #005a9e);
+    box-shadow: 0 8px 20px rgba(0, 120, 212, 0.4);
+  }
+
+  .btn-windows:hover {
+    box-shadow: 0 12px 28px rgba(0, 120, 212, 0.6);
+  }
+
+  .btn-android {
+    background: linear-gradient(135deg, #3ddc84, #1a9e5c);
+    box-shadow: 0 8px 20px rgba(61, 220, 132, 0.4);
+  }
+
+  .btn-android:hover {
+    box-shadow: 0 12px 28px rgba(61, 220, 132, 0.6);
+  }
+
+  .btn-web {
+    background: linear-gradient(135deg, #ff6d00, #e65100);
+    box-shadow: 0 8px 20px rgba(255, 109, 0, 0.4);
+  }
+
+  .btn-web:hover {
+    box-shadow: 0 12px 28px rgba(255, 109, 0, 0.6);
+  }
+
+  .btn svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 25px 0;
+  }
+
+  .footer {
+    font-size: 12px;
+    color: #78909c;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  .footer span {
+    color: #00e676;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="icon">⚽</div>
+  <h1>Football Quiz Games</h1>
+  <p class="subtitle">اختبر معرفتك بكرة القدم — حمّل اللعبة الآن!</p>
+
+  <div class="install-title">طريقة التثبيت (Install)</div>
+
+  <!-- زر ويندوز -->
+  <a class="btn btn-windows" href="FootballQuizGames-Setup.exe" download>
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+    </svg>
+    تحميل للويندوز (Windows)
+  </a>
+
+  <!-- زر أندرويد -->
+  <a class="btn btn-android" href="app-release.apk" download>
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-1.43-.65-3.03-1.01-4.72-1.01s-3.29.36-4.72 1.01L5.15 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L5.9 9.48C2.59 11.27.37 14.66 0 18.57h24c-.37-3.91-2.59-7.3-5.9-9.09zM7 15.25c-.69 0-1.25-.56-1.25-1.25S6.31 12.75 7 12.75s1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
+    </svg>
+    تحميل للأندرويد (APK)
+  </a>
+
+  <div class="divider"></div>
+
+  <!-- زر الموقع -->
+  <a class="btn btn-web" href="https://aliwaelo.github.io/FootballQuizgames/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+    </svg>
+    زيارة الموقع الرسمي
+  </a>
+
+  <p class="footer">
+    بالتوفيق في التحدي! <span>⚡</span><br>
+    Football Quiz Games © 2025
+  </p>
+</div>
+
+</body>
+</html>
